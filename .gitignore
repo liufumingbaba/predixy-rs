@@ -1,0 +1,22 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+Cargo.lock
+
+# Release archives & local packages
+*.tar.gz
+*.tgz
+*.zip
+releases/
+
+# Logs & temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE & editors
+.idea/
+.vscode/
+*.swp
+*.swo

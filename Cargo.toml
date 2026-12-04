@@ -1,0 +1,42 @@
+[package]
+name = "predixy-rs"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+authors = ["Google Gemini (Antigravity)"]
+license = "BSD-3-Clause"
+repository = "https://github.com/liufumingbaba/predixy-rs"
+homepage = "https://github.com/liufumingbaba/predixy-rs"
+keywords = ["redis", "proxy", "predixy", "resp3", "sentinel"]
+categories = ["network-programming", "caching"]
+description = "Full-featured Redis 7 (RESP2/RESP3) high-performance proxy in Rust, compatible with Predixy configuration"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+bytes = "1"
+arc-swap = "1"
+parking_lot = "0.12"
+dashmap = "6"
+thiserror = "2"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+chrono = "0.4"
+crc = "3"
+fnv = "1"
+rand = "0.8"
+itoa = "1"
+socket2 = "0.5"
+async-trait = "0.1"
+futures = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util", "macros", "rt-multi-thread"] }
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

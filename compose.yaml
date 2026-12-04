@@ -1,0 +1,47 @@
+services:
+  predixy:
+    container_name: predixy
+    image: predixy-rs:1.0.0-amd64 # ARM64 机器替换为 predixy-rs:1.0.0-arm64
+    restart: always
+    network_mode: host
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
+
+    environment:
+      TZ: Asia/Shanghai
+      # 若需探针带密码强校验，可通过环境变量传入（避免 ps aux 暴露命令行密码）
+      # PREDIXY_HEALTHCHECK_PASSWORD: CHANGE_ME_PREDIXY_PASSWORD
+
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    pids_limit: 128
+    mem_limit: 1g
+
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /usr/local/predixy/conf:/etc/predixy:ro
+
+    # 内置纯 Rust 轻量健康探针，零外部 BusyBox timeout / nc，杜绝僵尸进程
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/predixy-rs", "--healthcheck", "127.0.0.1:7617"]
+      interval: 15s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: 30m
+        max-file: "3"
