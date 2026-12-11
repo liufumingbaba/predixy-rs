@@ -48,14 +48,18 @@ cargo build --release
 ./target/release/predixy-rs ./conf/predixy.conf
 ```
 
-### Build & Run with Docker
+### Pull Prebuilt Image or Build with Docker
 ```bash
+# Pull multi-arch image (linux/amd64 & linux/arm64) from GHCR
+docker pull ghcr.io/liufumingbaba/predixy-rs:latest
+
+# Or build locally
 docker build -t predixy-rs:1.0.0 .
 
 # Validate configuration before starting
 docker run --rm --entrypoint /usr/local/bin/predixy-rs \
   -v $(pwd)/conf:/etc/predixy:ro \
-  predixy-rs:1.0.0 --check-config /etc/predixy/predixy.conf
+  ghcr.io/liufumingbaba/predixy-rs:latest --check-config /etc/predixy/predixy.conf
 
 # Start with Docker Compose
 docker compose -f compose.yaml up -d

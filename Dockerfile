@@ -56,6 +56,8 @@ RUN if [ -n "$APT_MIRROR" ]; then \
 
 LABEL org.opencontainers.image.title="predixy-rs" \
       org.opencontainers.image.description="Full-featured Rust Redis 7 (RESP2/RESP3) proxy compatible with Predixy configuration" \
+      org.opencontainers.image.source="https://github.com/liufumingbaba/predixy-rs" \
+      org.opencontainers.image.licenses="BSD-3-Clause" \
       org.opencontainers.image.version="1.0.0"
 
 COPY --from=builder /build/target/release/predixy-rs /usr/local/bin/predixy-rs

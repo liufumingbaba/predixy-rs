@@ -42,12 +42,13 @@
 
 ## 快速上线（零修改兼容现有 `/usr/local/predixy/conf`）
 
-### 1. 编译或构建镜像
+### 1. 拉取预构建镜像或本地构建
 ```bash
-# 本地 Rust 编译
-cargo build --release
+# 直接拉取 GHCR 多架构镜像（自动匹配 linux/amd64 与 linux/arm64）
+docker pull ghcr.io/liufumingbaba/predixy-rs:latest
 
-# 或使用 Docker 构建（国内环境可加 --build-arg CARGO_MIRROR="sparse+https://rsproxy.cn/index/"）
+# 或本地 Rust 编译 / Docker 构建（国内环境可加 --build-arg CARGO_MIRROR="sparse+https://rsproxy.cn/index/"）
+cargo build --release
 docker build -t predixy-rs:1.0.0 .
 ```
 
