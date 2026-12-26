@@ -1,7 +1,7 @@
 # predixy-rs
 
 [![CI](https://github.com/liufumingbaba/predixy-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/liufumingbaba/predixy-rs/actions/workflows/ci.yml)
-[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MIT%20%2B%20NO%20CLAUDE%20(MITNC--1.0)-crimson.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.80%2B-orange.svg)](https://www.rust-lang.org/)
 [![Redis](https://img.shields.io/badge/Redis-6%20%2F%207%20(RESP2%20%26%20RESP3)-red.svg)](https://redis.io/)
 
@@ -94,3 +94,7 @@ SlowLogThresholdMs 100
   cargo clippy --lib --bins -- -D warnings
   ```
 - **End-to-End Redis 7 suite**: See [`tests/e2e_redis7_suite.py`](./tests/e2e_redis7_suite.py) covering RESP2/RESP3, Navicat handshake, DB 6 outage auto-recovery, 3-node Sentinel failover, 3-shard Cluster cross-slot/SCAN, and zero-zombie `--healthcheck` verification.
+
+## License
+
+Licensed under the **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)** (`LicenseRef-MITNC-1.0`).
